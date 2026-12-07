@@ -1,0 +1,46 @@
+[package]
+name = "kraken-l2-book"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A local level-2 order book kept in sync with Kraken's public WebSocket v2 feed, verified against Kraken's CRC32 checksum on every update. Unofficial."
+license = "MIT"
+repository = "https://github.com/psyhedeliq/kraken-l2-book"
+readme = "README.md"
+keywords = ["kraken", "orderbook", "websocket", "market-data", "tokio"]
+categories = ["finance", "asynchronous"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+crc32fast = "1"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+rust_decimal = { version = "1", features = ["serde-with-arbitrary-precision"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "raw_value"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+# Selects the TLS crypto backend for tokio-tungstenite, which leaves the choice open.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots"] }
+tokio-util = "0.7"
+
+[dev-dependencies]
+proptest = "1"
+tokio = { version = "1", features = ["net"] }
+
+[lints.rust]
+missing_docs = "warn"
+unreachable_pub = "warn"
+unsafe_code = "forbid"
+
+[lints.rustdoc]
+broken_intra_doc_links = "deny"
+
+# No panics outside tests; clippy.toml lifts the first three for test code.
+[lints.clippy]
+dbg_macro = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unwrap_used = "deny"
